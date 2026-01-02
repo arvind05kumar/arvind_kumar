@@ -5,13 +5,13 @@ import Matter from 'matter-js';
 const portfolioData = {
   hero: {
     title: "Digital Reality",
-    subtitle: "Full Stack Developer | Graphic Designer | AI Prompt Engineer",
+    subtitle: "Full Stack Engineer | AI Specialist | Creative Developer",
     cta: "Explore the Void"
   },
   skills: [
-    { category: "The Architect", role: "Full Stack Developer", desc: "Building the backbone of the digital world.", icon: "ri-code-s-slash-line" },
-    { category: "The Artist", role: "Graphic Designer", desc: "Visualizing the unseen and crafting experiences.", icon: "ri-brush-line" },
-    { category: "The Oracle", role: "AI Prompt Engineer", desc: "Speaking the language of machines to unlock creativity.", icon: "ri-brain-line" }
+    { category: "App Architecture", role: "Full Stack Engineering", desc: "Building scalable, high-performance web apps with React, Next.js, and Node.js ecosystems.", icon: "ri-server-line" },
+    { category: "Artificial Intelligence", role: "AI & GenAI Integration", desc: "Pioneering 'Vibe Coding'—leveraging advanced AI tools to rapidly translate creative intuition into powerful, functional software.", icon: "ri-brain-line" },
+    { category: "Interactive Design", role: "Creative Development", desc: "Crafting immersive user experiences using Three.js, Canvas animations, and modern CSS.", icon: "ri-magic-line" }
   ],
   about: {
     bio: "I am a multidisciplinary technologist who bridges the gap between functional code and aesthetic design. With a deep understanding of AI, I leverage modern tools to build systems that are not just efficient but intelligent.",
@@ -21,9 +21,50 @@ const portfolioData = {
     ]
   },
   projects: [
-    { title: "Nebula Dashboard", desc: "AI-powered analytics platform.", tags: ["React", "Python", "D3.js"], link: "#" },
-    { title: "Cyberpunk UI Kit", desc: "Futuristic web interface library.", tags: ["CSS", "Figma", "Web Components"], link: "#" },
-    { title: "Echo Gen AI", desc: "Generative art tool integration.", tags: ["Next.js", "AI API", "Node.js"], link: "#" }
+    {
+      title: "MarkX",
+      desc: "AI-powered automated answer sheet evaluation system. Built for the Gen AI Hackathon, it streamlines grading with high precision using Gemini Models.",
+      tags: ["Gen AI", "React", "Gemini API", "Hackathon"],
+      link: "https://github.com/arvind05kumar/MarkX",
+      image: "/markx-thumb.png"
+    },
+    {
+      title: "Startup Bingo",
+      desc: "A fun, gamified way to track startup clichés and milestones. Engaging interface designed to entertain entrepreneurs and developers alike.",
+      tags: ["JavaScript", "HTML5", "CSS3", "Gamification"],
+      link: "https://github.com/arvind05kumar/Startup-Bingo",
+      image: "/startup-bingo-thumb.png"
+    },
+    {
+      title: "NextGen Kishan",
+      desc: "Smart agricultural solution empowering farmers with AI-driven insights. Features weather tracking, crop disease detection, and yield prediction.",
+      tags: ["AgriTech", "IoT", "AI", "Mobile App"],
+      link: "https://github.com/arvind05kumar/NextGen_Kishan",
+      image: "/nextgen-kishan-thumb.png"
+    },
+    {
+      title: "TechBingo Xception",
+      desc: "An exclusive tech-driven bingo platform for hackathons. Integrates coding challenges with classic bingo mechanics for a unique competitive experience.",
+      tags: ["Event Tech", "React", "Firebase", "Gamification"],
+      link: "https://github.com/arvind05kumar/techbingo-xception",
+      image: "/techbingo-xception-thumb.png"
+    },
+    {
+      title: "AI Smart Helmet",
+      desc: "An IoT-enabled safety helmet developed at IIT Patna Hackathon. Features accident detection, alcohol monitoring, and emergency SOS alerts.",
+      tags: ["IoT", "Python", "Sensors", "IIT Patna"],
+      link: "https://github.com/arvind05kumar/AI-Helmet-IITP",
+      image: "/ai-helmet-thumb.png",
+      imgAlign: "center"
+    },
+    {
+      title: "Xception Event Portal",
+      desc: "The official full-stack web portal for the college technical fest 'Xception'. handled registrations, event scheduling, and live updates for thousands of students.",
+      tags: ["Full Stack", "React", "Node.js", "Event Management"],
+      link: "https://github.com/arvind05kumar/Xception",
+      image: "/xception-event-thumb.png",
+      imgAlign: "center"
+    }
   ],
   // Updated Tech Stack Data with Colors
   techStack: [
@@ -54,7 +95,7 @@ const portfolioData = {
 document.querySelector('#app').innerHTML = `
   <section id="hero" class="hero">
     <img src="/profile-hero.png" class="hero-img" alt="Arvind Profile">
-    <h1 class="glitch" data-text="ARVIND">ARVIND</h1>
+    <h1 class="glitch" data-text="ARVIND">Arvind Kumar</h1>
     <p class="hero-subtitle">${portfolioData.hero.subtitle}</p>
     <div style="margin-top: 3rem;">
         <i class="ri-arrow-down-double-line" style="font-size: 2rem; color: var(--accent-1); animation: bounce 2s infinite;"></i>
@@ -107,8 +148,8 @@ document.querySelector('#app').innerHTML = `
     <h2 class="section-title reveal">NOTABLE PROJECTS</h2>
     <div class="tile-grid">
       ${portfolioData.projects.map((proj, i) => `
-        <div class="project-card reveal" style="transition-delay: ${i * 100}ms">
-          <div class="project-img">
+        <div class="project-card reveal" style="transition-delay: ${i * 100}ms" onclick="window.open('${proj.link}', '_blank')">
+          <div class="project-img" style="background-image: url('${proj.image}'); background-position: ${proj.imgAlign || 'center top'};">
              <div class="project-overlay"><i class="ri-arrow-right-up-line" style="font-size: 3rem; color: #fff;"></i></div>
           </div>
           <div class="project-content">
@@ -160,17 +201,34 @@ document.querySelector('#app').innerHTML = `
     </div>
   </section>
 
+  <!-- Contact Section (New Tile) -->
+  <section id="contact-me" class="contact-section reveal">
+      <div class="contact-container">
+        <h2 style="font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; text-align: center;">SAY HELLO</h2>
+        <p style="color: #aaa; text-align: center; margin-bottom: 2rem;">Got a project in mind? Let's build something extraordinary.</p>
+        <form id="contact-form" class="contact-form-full">
+            <div class="form-row">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="resume-btn" style="align-self: center; margin-top: 1rem;">Send Message</button>
+            <p id="form-status" style="margin-top: 1rem; font-size: 0.9rem; text-align: center;"></p>
+        </form>
+      </div>
+  </section>
+
   <footer id="connect">
     <div class="footer-col" style="flex:1;">
       <h3>LET'S CONNECT</h3>
       <div class="social-links">
-        <a href="#"><i class="ri-linkedin-fill"></i></a>
-        <a href="#"><i class="ri-github-fill"></i></a>
-        <a href="#"><i class="ri-twitter-x-fill"></i></a>
+        <a href="https://www.linkedin.com/in/arvind-kumar-a200b8330/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+        <a href="https://github.com/arvind05kumar" target="_blank"><i class="ri-github-fill"></i></a>
+        <a href="#" target="_blank"><i class="ri-instagram-fill"></i></a>
       </div>
     </div>
     <div class="footer-col" style="text-align: right;">
-      <p style="font-family: var(--font-mono); color: #555;">&copy; 2025 @ARVIND<br>All Rights Reserved</p>
+      <p style="font-family: var(--font-mono); color: #555;">&copy; 2025 Arvind Kumar<br>All Rights Reserved</p>
     </div>
   </footer>
 `;
@@ -185,9 +243,9 @@ navbar.innerHTML = `
     <div class="nav-links">
       <a href="#hero" class="nav-link">Home</a>
       <a href="#about" class="nav-link">About</a>
-      <a href="#projects" class="nav-link">Work</a>
+      <a href="#projects" class="nav-link">Projects</a>
     </div>
-    <a href="#connect" class="nav-cta">Connect</a>
+    <a href="#resume" class="nav-cta">Connect</a>
   </div>
 `;
 
@@ -362,4 +420,31 @@ if (cursor && follower) {
 
   // Call initially and observer DOM changes if needed, but for now just call after timeout
   setTimeout(addHoverEffect, 1000); // Wait for dynamic content
+}
+// --- EmailJS Logic ---
+import emailjs from '@emailjs/browser';
+
+// Initialize EmailJS
+emailjs.init("S4g9xONfmt-3G1k-3");
+
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formStatus.innerText = "Sending...";
+    formStatus.style.color = "#ccc";
+
+    emailjs.sendForm('service_xh4v0s8', 'template_fblxgzn', contactForm)
+      .then(() => {
+        formStatus.style.color = "var(--accent-1)";
+        formStatus.innerText = "Message Sent Successfully! 🚀";
+        contactForm.reset();
+      }, (err) => {
+        formStatus.style.color = "#ff4444";
+        formStatus.innerText = "Failed to send message. Please try again.";
+        console.error('EmailJS Error:', err);
+      });
+  });
 }

@@ -5,7 +5,7 @@ import Matter from 'matter-js';
 const portfolioData = {
   hero: {
     title: "Digital Reality",
-    subtitle: "Full Stack Engineer | AI Specialist | Creative Developer",
+    subtitle: "Full Stack Developer | GenAI & IoT Innovator | Creative Technologist",
     cta: "Explore the Void"
   },
   skills: [

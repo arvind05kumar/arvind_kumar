@@ -1,6 +1,8 @@
 :root {
   --bg-color: #050505;
   --card-bg: rgba(20, 20, 20, 0.6);
+  --section-bg: rgba(5, 5, 5, 0.4);
+  --section-alt-bg: rgba(255, 255, 255, 0.03);
   --text-primary: #ededed;
   --text-secondary: #888888;
   --accent-1: #00ffff;
@@ -9,11 +11,58 @@
   /* Magenta */
   --accent-3: #7000ff;
   /* Purple */
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(0, 255, 255, 0.3);
+  --nav-bg-mobile: rgba(10, 10, 10, 0.9);
+  --nav-pill-bg: rgba(10, 10, 10, 0.8);
+  --input-bg: rgba(20, 20, 20, 0.6);
+  --logo-invert: invert(1);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --text-glow: rgba(255, 255, 255, 0.2);
+
   --font-display: 'Syncopate', sans-serif;
   --font-body: 'Outfit', sans-serif;
   --font-mono: 'Space Grotesk', monospace;
   --nav-height: 80px;
 }
+
+
+[data-theme="light"] {
+  --bg-color: #f4f4f5;
+  /* Premium Soft Gray/White */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  /* Increased opacity for visibility */
+  --section-bg: rgba(255, 255, 255, 0.6);
+  /* Increased opacity */
+  --section-alt-bg: rgba(255, 255, 255, 0.8);
+  /* Less transparent to stand out */
+  --text-primary: #000000;
+  /* Pure black for primary text */
+  --text-secondary: #222222;
+  /* Darker gray for secondary text */
+  --accent-1: #008b8b;
+  /* Darker Cyan */
+  --accent-2: #c71585;
+  /* Darker Magenta */
+  --accent-3: #4b0082;
+  /* Deep Purple */
+  --border-color: rgba(0, 0, 0, 0.15);
+  /* Stronger border */
+  --border-hover: rgba(0, 139, 139, 0.5);
+  --nav-bg-mobile: rgba(255, 255, 255, 0.95);
+  --nav-pill-bg: rgba(255, 255, 255, 0.9);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --logo-invert: invert(0);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --text-glow: rgba(0, 0, 0, 0);
+  /* No glow for cleaner black text */
+}
+
+/* Force specific fix for nav pill in light mode for glass effect */
+[data-theme="light"] .nav-pill-container {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
 
 * {
   margin: 0;
@@ -57,6 +106,12 @@ canvas#bg-canvas {
   z-index: -1;
   /* Opacity removed to let JS control visibility */
 }
+
+[data-theme="light"] canvas#bg-canvas {
+  /* No filter invert, we will handle this in JS for better color control */
+  opacity: 1;
+}
+
 
 /* Custom Cursor */
 .cursor {
@@ -120,7 +175,7 @@ canvas#bg-canvas {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    background: rgba(10, 10, 10, 0.9);
+    background: var(--nav-bg-mobile);
     /* Solid bg on mobile */
     backdrop-filter: blur(10px);
     pointer-events: auto;
@@ -149,15 +204,15 @@ canvas#bg-canvas {
 }
 
 .nav-pill-container {
-  background: rgba(10, 10, 10, 0.8);
+  background: var(--nav-pill-bg);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
   padding: 0.5rem 0.5rem;
   border-radius: 100px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 40px var(--shadow-color);
   margin-left: auto;
 }
 
@@ -168,7 +223,7 @@ canvas#bg-canvas {
 }
 
 .nav-link {
-  color: #aaa;
+  color: var(--text-secondary);
   text-decoration: none;
   font-family: var(--font-body);
   font-size: 0.9rem;
@@ -179,8 +234,8 @@ canvas#bg-canvas {
 
 .nav-link:hover,
 .nav-link.active {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  background: var(--border-color);
 }
 
 .nav-cta {
@@ -192,12 +247,12 @@ canvas#bg-canvas {
   padding: 0.5rem 1.5rem;
   border-radius: 50px;
   transition: all 0.3s;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
 }
 
 .nav-cta:hover {
-  background: #fff;
-  color: #000;
+  background: var(--text-primary);
+  color: var(--bg-color);
 }
 
 .logo-container,
@@ -213,7 +268,7 @@ canvas#bg-canvas {
   height: 48px;
   /* Adjusted size */
   width: auto;
-  filter: invert(1);
+  filter: var(--logo-invert);
   mix-blend-mode: screen;
   pointer-events: auto;
 }
@@ -257,7 +312,7 @@ canvas#bg-canvas {
   color: #ccc;
   user-select: none;
   will-change: transform;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 15px var(--shadow-color);
   cursor: grab;
 }
 
@@ -344,7 +399,7 @@ canvas#bg-canvas {
   color: var(--accent-1);
   margin-top: 2rem;
   font-size: 1.5rem;
-  max-width: 600px;
+  max-width: 900px;
 }
 
 /* Section Common - Tiles */
@@ -357,9 +412,10 @@ section {
   /* create gap */
   border-radius: 40px;
   /* rounded tile */
-  background: rgba(5, 5, 5, 0.4);
+  /* rounded tile */
+  background: var(--section-bg);
   /* Default dark tile */
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
   backdrop-filter: blur(5px);
   flex-direction: column;
   justify-content: center;
@@ -377,9 +433,9 @@ section {
 
 /* Alternating Tile Colors */
 section:nth-of-type(even) {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--section-alt-bg);
   /* Lighter "White/Glass" tile */
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-color);
 }
 
 /* Hero should be transparent/special */
@@ -394,17 +450,19 @@ section:nth-of-type(even) {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 4rem);
   margin-bottom: 4rem;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--text-secondary);
+  color: var(--text-secondary);
+  /* Default to visible but secondary color */
+  -webkit-text-stroke: 0;
+  /* Removing stroke */
   opacity: 0.3;
   transition: all 0.5s;
 }
 
 .section-active .section-title {
   opacity: 1;
-  -webkit-text-stroke: 0;
   color: var(--text-primary);
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  /* Solid primary color when active */
+  text-shadow: 0 0 20px var(--text-glow);
 }
 
 /* Tile Grid System */
@@ -424,7 +482,7 @@ section:nth-of-type(even) {
 
 .about-text {
   font-size: 1.1rem;
-  color: #ccc;
+  color: var(--text-secondary);
 }
 
 .about-stat {
@@ -457,18 +515,20 @@ section:nth-of-type(even) {
   max-width: 350px;
   height: auto;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 20px 20px 0 rgba(0, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
+  box-shadow: 20px 20px 0 var(--border-color);
   /* Stylized shadow */
-  transition: all 0.5s ease;
+  transition: all 2.0s ease;
   filter: grayscale(80%);
 }
 
-.about-img:hover {
+.about-img:hover,
+.about-content.active .about-img {
   filter: grayscale(0%);
   transform: translate(-10px, -10px);
   box-shadow: 30px 30px 0 var(--accent-2);
 }
+
 
 @media (max-width: 768px) {
   .about-img {
@@ -485,7 +545,7 @@ section:nth-of-type(even) {
 /* Thinking/View Tile */
 .thinking-card {
   background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
   padding: 3rem;
   border-radius: 16px;
   position: relative;
@@ -499,7 +559,7 @@ section:nth-of-type(even) {
   left: 20px;
   font-family: var(--font-display);
   font-size: 10rem;
-  color: rgba(255, 255, 255, 0.05);
+  color: var(--border-color);
 }
 
 /* Projects Tile */
@@ -507,7 +567,7 @@ section:nth-of-type(even) {
   background: var(--card-bg);
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
   transition: transform 0.3s, border-color 0.3s;
   position: relative;
 }
@@ -573,7 +633,8 @@ section:nth-of-type(even) {
 /* Resume Tile - Split Layout */
 .resume-section {
   text-align: left;
-  background: linear-gradient(45deg, rgba(8, 8, 8, 1), rgba(20, 20, 20, 1));
+  background: var(--card-bg);
+  /* Use variable instead of hardcoded gradient */
   padding: 3rem 5%;
   /* Tighter padding */
   border-top: 1px solid var(--accent-3);
@@ -720,9 +781,9 @@ section:nth-of-type(even) {
   display: flex !important;
   justify-content: center;
   align-items: center;
-  background: rgba(10, 10, 10, 0.8) !important;
+  background: var(--section-bg) !important;
   /* Slightly darker */
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
   margin-bottom: 2rem;
 }
 
@@ -754,8 +815,8 @@ section:nth-of-type(even) {
 .contact-form-full textarea {
   width: 100%;
   padding: 1.2rem;
-  background: rgba(20, 20, 20, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   color: #fff;
   font-family: var(--font-body);
@@ -767,8 +828,9 @@ section:nth-of-type(even) {
 .contact-form-full input:focus,
 .contact-form-full textarea:focus {
   border-color: var(--accent-1);
-  background: rgba(20, 20, 20, 0.9);
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+  background: var(--input-bg);
+  opacity: 0.9;
+  box-shadow: 0 0 20px var(--border-color);
 }
 
 @media (max-width: 768px) {

@@ -5,19 +5,19 @@ import Matter from 'matter-js';
 const portfolioData = {
   hero: {
     title: "Digital Reality",
-    subtitle: "Full Stack Developer | GenAI & IoT Innovator | Creative Technologist",
+    subtitle: "Full Stack Developer | Data Scientist | GenAI & IoT Innovator",
     cta: "Explore the Void"
   },
   skills: [
     { category: "App Architecture", role: "Full Stack Engineering", desc: "Building scalable, high-performance web apps with React, Next.js, and Node.js ecosystems.", icon: "ri-server-line" },
-    { category: "Artificial Intelligence", role: "AI & GenAI Integration", desc: "Pioneering 'Vibe Coding'—leveraging advanced AI tools to rapidly translate creative intuition into powerful, functional software.", icon: "ri-brain-line" },
+    { category: "Data Science", role: "Data Science & Analytics", desc: "Transforming data into actionable insights using Python, machine learning, and modern analytics tools to build intelligent, data-driven solutions.", icon: "ri-brain-line" },
     { category: "Interactive Design", role: "Creative Development", desc: "Crafting immersive user experiences using Three.js, Canvas animations, and modern CSS.", icon: "ri-magic-line" }
   ],
   about: {
     bio: "I am a multidisciplinary technologist who bridges the gap between functional code and aesthetic design. With a deep understanding of AI, I leverage modern tools to build systems that are not just efficient but intelligent.",
     stats: [
-      { label: "Years Exp", value: "04+" },
-      { label: "Projects", value: "25+" }
+      { label: "Years Exp", value: "02+" },
+      { label: "Projects", value: "20+" }
     ]
   },
   projects: [
@@ -117,13 +117,13 @@ document.querySelector('#app').innerHTML = `
         </div>
       </div>
       <div class="about-img-container">
-        <img src="/about-avatar.jpg" alt="Digital Avatar" class="about-img" />
+        <img src="/about-avatar.jpeg" alt="Digital Avatar" class="about-img" />
       </div>
     </div>
   </section>
 
   <section id="thinking">
-    <h2 class="section-title reveal">MY FIELD OF VIEW</h2>
+    <h2 class="section-title reveal">MY VIEW</h2>
     <div class="thinking-card reveal">
       <p style="font-size: 1.5rem; font-family: var(--font-mono); line-height: 1.8; position: relative; z-index: 1;">
         "Technology without <span style="color: var(--accent-1)">design</span> is soulless. Design without technology is powerless."
@@ -138,7 +138,7 @@ document.querySelector('#app').innerHTML = `
         <div class="project-card reveal" style="padding: 2rem; transition-delay: ${index * 100}ms">
           <i class="${skill.icon}" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-${index + 1}); display: block;"></i>
           <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">${skill.role}</h3>
-          <p style="color: #888; font-size: 0.9rem;">${skill.desc}</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">${skill.desc}</p>
         </div>
       `).join('')}
     </div>
@@ -154,7 +154,7 @@ document.querySelector('#app').innerHTML = `
           </div>
           <div class="project-content">
             <h3 class="project-title">${proj.title}</h3>
-            <p style="color: #aaa; font-size: 0.9rem;">${proj.desc}</p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">${proj.desc}</p>
             <div class="project-tags">${proj.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
           </div>
         </div>
@@ -183,10 +183,10 @@ document.querySelector('#app').innerHTML = `
     <div class="resume-content-wrapper">
       <div class="resume-left">
         <h2 style="font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem;">RESUME</h2>
-        <p style="color: #aaa; margin-bottom: 2rem; max-width: 400px; line-height: 1.6;">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 400px; line-height: 1.6;">
           Detailed breakdown of my professional experience, skills, and academic milestones.
         </p>
-        <a href="#" class="resume-btn">Download PDF</a>
+        <a href="/Arvind_IIT_Patna_Resume.pdf" download="Arvind_Kumar_Resume.pdf" class="resume-btn">Download PDF</a>
       </div>
       <div class="resume-right">
         <div class="gallery-container">
@@ -195,6 +195,7 @@ document.querySelector('#app').innerHTML = `
               <img src="/gallery-2.jpg" class="gallery-img" alt="Moment 2">
               <img src="/gallery-3.jpg" class="gallery-img" alt="Moment 3">
               <img src="/gallery-4.jpg" class="gallery-img" alt="Moment 4">
+              <img src="/gallery-5.png" class="gallery-img" alt="Moment 5">
             </div>
         </div>
       </div>
@@ -205,7 +206,7 @@ document.querySelector('#app').innerHTML = `
   <section id="contact-me" class="contact-section reveal">
       <div class="contact-container">
         <h2 style="font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; text-align: center;">SAY HELLO</h2>
-        <p style="color: #aaa; text-align: center; margin-bottom: 2rem;">Got a project in mind? Let's build something extraordinary.</p>
+        <p style="color: var(--text-secondary); text-align: center; margin-bottom: 2rem;">Got a project in mind? Let's build something extraordinary.</p>
         <form id="contact-form" class="contact-form-full">
             <div class="form-row">
                 <input type="text" id="name" name="name" placeholder="Your Name" required>
@@ -245,6 +246,9 @@ navbar.innerHTML = `
       <a href="#about" class="nav-link">About</a>
       <a href="#projects" class="nav-link">Projects</a>
     </div>
+    <button id="theme-toggle" class="nav-link" aria-label="Toggle Theme" style="background:transparent; border:none; cursor:pointer; font-size: 1.2rem; display:flex; align-items:center;">
+      <i class="ri-sun-line"></i>
+    </button>
     <a href="#resume" class="nav-cta">Connect</a>
   </div>
 `;
@@ -279,6 +283,9 @@ function resize() {
   h = canvas.height = window.innerHeight;
 }
 
+// Check if light mode
+const isLightMode = () => document.documentElement.getAttribute('data-theme') === 'light';
+
 class NebulaCloud {
   constructor() {
     this.x = Math.random() * w;
@@ -286,9 +293,23 @@ class NebulaCloud {
     this.radius = Math.random() * 300 + 200;
     this.vx = (Math.random() - 0.5) * 0.2;
     this.vy = (Math.random() - 0.5) * 0.2;
-    // Increased opacity for visibility
-    this.color = Math.random() > 0.5 ? 'rgba(0, 255, 255, 0.15)' : 'rgba(255, 0, 255, 0.15)';
+    this.updateColor();
   }
+
+  updateColor() {
+    if (isLightMode()) {
+      // Soft Watercolor/Aurora style for Light Mode
+      this.color = Math.random() > 0.5
+        ? 'rgba(0, 172, 172, 0.08)'  // Soft Teal
+        : 'rgba(214, 0, 214, 0.08)'; // Soft Magenta
+    } else {
+      // Neon Nebula for Dark Mode
+      this.color = Math.random() > 0.5
+        ? 'rgba(0, 255, 255, 0.15)'
+        : 'rgba(255, 0, 255, 0.15)';
+    }
+  }
+
   update() {
     this.x += this.vx;
     this.y += this.vy;
@@ -322,11 +343,18 @@ function initBG() {
   for (let i = 0; i < 15; i++) manyClouds.push(new NebulaCloud());
 }
 
+// Re-init logic when theme changes to update colors immediately
+function updateThemeColors() {
+  manyClouds.forEach(c => c.updateColor());
+}
+
 function loop() {
   ctx.clearRect(0, 0, w, h);
 
   // Draw Nebula
-  ctx.globalCompositeOperation = 'screen';
+  // Light Mode requires normal blending for visible colors on white background
+  // Dark Mode uses screen for additive glow
+  ctx.globalCompositeOperation = isLightMode() ? 'source-over' : 'screen';
   manyClouds.forEach(c => { c.update(); c.draw(); });
 
   // Draw Particles
@@ -334,7 +362,7 @@ function loop() {
   particles.forEach(p => { p.up(); p.draw() });
 
   // Draw Connections
-  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  ctx.strokeStyle = isLightMode() ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.03)';
   for (let i = 0; i < particles.length; i++) {
     for (let j = i + 1; j < particles.length; j++) {
       const dx = particles[i].x - particles[j].x;
@@ -446,5 +474,34 @@ if (contactForm) {
         formStatus.innerText = "Failed to send message. Please try again.";
         console.error('EmailJS Error:', err);
       });
+  });
+}
+
+// --- Theme Toggle Logic ---
+const themeToggleBtn = document.getElementById('theme-toggle');
+if (themeToggleBtn) {
+  const themeIcon = themeToggleBtn.querySelector('i');
+
+  // Check Local Storage
+  const currentTheme = localStorage.getItem('theme');
+  if (currentTheme) {
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    if (currentTheme === 'light') {
+      themeIcon.classList.replace('ri-sun-line', 'ri-moon-fill');
+    }
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    let theme = document.documentElement.getAttribute('data-theme');
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+      themeIcon.classList.replace('ri-moon-fill', 'ri-sun-line');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+      themeIcon.classList.replace('ri-sun-line', 'ri-moon-fill');
+    }
+    updateThemeColors(); // Update canvas colors immediately
   });
 }
